@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Site oficial do Odontoclin Basket, time de basquete de Humaitá - AM.">
+  <title>Odontoclin Basket | Humaitá - AM</title>
+  <link rel="icon" href="img/escudo-odontoclin.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .torneios { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .comissao { display: flex; flex-wrap: wrap; justify-content: center; }
+    .titulos { margin: 18px 0 0 18px; list-style: disc; }
+    .parceiros p { margin: 14px auto 0; max-width: 640px; }
+    .ticker .trilho { justify-content: safe center; }
+    /* ===== Matérias em janela ===== */
+    button.leia { display: block; background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; }
+    button.leia:hover { text-decoration: underline; }
+    button.leia:focus-visible, .modal button:focus-visible { outline: 3px solid var(--magenta); outline-offset: 2px; }
+    .modal { margin: auto; width: min(640px, 100% - 32px); max-height: 85vh; border: 0; background: var(--branco); color: var(--texto); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+    .modal::backdrop { background: rgba(52, 9, 26, .8); }
+    .modal-topo { background: var(--vinho); color: var(--branco); padding: 22px 26px; border-bottom: 5px solid var(--magenta); }
+    .modal-topo time { font-size: .75rem; font-weight: 700; color: var(--rosa); }
+    .modal-topo h3 { font-size: 1.4rem; margin-top: 6px; }
+    .modal-texto { padding: 22px 26px 26px; }
+    .modal-texto form { text-align: right; }
+    .modal-texto .botao { cursor: pointer; font-size: 1rem; margin-right: 0; }
+    .modal-texto .botao:hover { background: var(--vinho); border-color: var(--vinho); color: var(--branco); }
+    body:has(.modal[open]) { overflow: hidden; }
+    .participantes { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; }
+    .participantes li { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .7rem; font-weight: 700; }
+    .participantes img { width: 64px; height: 64px; object-fit: contain; border-radius: 50%; }
+  </style>
+</head>
+<body id="topo">
+
+  <!-- Silhueta usada nas fotos provisórias -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="oculto">
+    <symbol id="atleta" viewBox="0 0 100 110">
+      <circle cx="50" cy="32" r="21" fill="currentColor"/>
+      <path d="M8 110c0-32 18-50 42-50s42 18 42 50z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- ===== BARRA DE PATROCINADORES ===== -->
+  <div class="barra-topo">
+    <div class="container">
+      <span>Patrocinador Master</span>
+      <a href="#parceiros" class="marca-master">Odontoclin</a>
+    </div>
+  </div>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="cabecalho">
+    <div class="container">
+      <a href="#topo" class="logo">
+        <img src="img/escudo-odontoclin.jpeg" alt="Escudo do Odontoclin Basket">
+        <span><strong>Odontoclin</strong><small>Basket · Humaitá - AM</small></span>
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="#clube">O Clube</a>
+        <a href="#equipe">A Equipe</a>
+        <a href="#campeonatos">Campeonatos</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#parceiros">Parceiros</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== FAIXA DE JOGOS ===== -->
+    <section class="ticker" aria-label="Jogos">
+      <div class="container trilho" tabindex="0">
+        <article class="jogo">
+          <p class="jogo-status">Partida Anterior</p>
+          <h3>1ª Copa Odontoclin</h3>
+          <div class="confronto">
+            <div class="time"><img class="escudo-mini" src="img/escudo-odontoclin.jpeg" alt="Escudo do Odontoclin Basket"><span>Odontoclin</span></div>
+            <div class="placar"><strong>81</strong><i>x</i><strong>74</strong></div>
+            <div class="time"><span class="escudo-ph" data-foto="escudo-nbh" aria-hidden="true">N</span><span>NBH</span></div>
+          </div>
+          <p class="jogo-data">07/12/2026 · Disputa do 3º lugar</p>
+          <p class="jogo-local">Humaitá - AM</p>
+        </article>
+        <article class="jogo proximo">
+          <p class="jogo-status">Próxima Partida</p>
+          <h3>Temporada 2027</h3>
+          <div class="confronto">
+            <div class="time"><img class="escudo-mini" src="img/escudo-odontoclin.jpeg" alt="Escudo do Odontoclin Basket"><span>Odontoclin</span></div>
+            <div class="placar"><i class="vs">VS</i></div>
+            <div class="time"><span class="escudo-ph" aria-hidden="true">?</span><span>A definir</span></div>
+          </div>
+          <p class="jogo-data">Data e hora a definir</p>
+          <p class="jogo-local">Quadra do Patronato, Humaitá - AM</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== BANNER E DESTAQUES ===== -->
+    <section class="destaques">
+      <div class="container">
+        <div class="banner">
+          <div>
+            <p class="selo">Temporada 2026</p>
+            <h1>Nossa quadra,<br>nossa gente,<br><em>nosso time.</em></h1>
+            <p>Odontoclin Basket • Valorizando a prata da casa e fortalecendo o basquete em Humaitá - AM.</p>
+            <a href="#equipe" class="botao">Conheça o elenco</a>
+            <a href="#contato" class="botao vazado">Fale com o time</a>
+          </div>
+          <img src="img/escudo-odontoclin.jpeg" alt="">
+        </div>
+        <div class="atalhos">
+          <a href="#contato"><small>Torcida</small><strong>Vá ao ginásio</strong></a>
+          <a href="#parceiros"><small>Empresas</small><strong>Seja um parceiro</strong></a>
+          <a href="#contato"><small>Atletas locais</small><strong>Quero jogar</strong></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NOTÍCIAS ===== -->
+    <section class="secao" id="noticias">
+      <div class="container">
+        <div class="titulo">
+          <h2>Últimas Notícias</h2>
+          <a href="#noticias">Ver mais</a>
+        </div>
+        <div class="noticias">
+          <article class="noticia-principal">
+            <!-- Para usar foto: <img src="noticia1.jpg" alt="..."> dentro de .foto -->
+            <div class="foto" data-foto="noticia1"><span class="selo">Destaque</span></div>
+            <div class="texto">
+              <time datetime="2026-12-07">07/12/2026</time>
+              <h3><a href="#noticias" data-modal="materia-1">Odontoclin conquista o 3º lugar na 1ª Copa Odontoclin de Basquete</a></h3>
+              <p>Em um torneio de alto nível realizado em Humaitá, a Odontoclin garantiu lugar no pódio após vencer o NBH por 81 a 74 na disputa do terceiro lugar.</p>
+              <button type="button" class="leia" data-modal="materia-1" aria-haspopup="dialog">Leia mais</button>
+            </div>
+          </article>
+          <div class="noticias-lista">
+            <article>
+              <div class="foto" data-foto="noticia2"></div>
+              <div>
+                <time datetime="2026-12-06">06/12/2026</time>
+                <h3><a href="#noticias" data-modal="materia-2">Odontoclin anuncia a contratação de Tony, o “Churrasco”, para a 1ª Copa Odontoclin</a></h3>
+                <button type="button" class="leia" data-modal="materia-2" aria-haspopup="dialog">Leia mais</button>
+              </div>
+            </article>
+            <article>
+              <div class="foto" data-foto="noticia3"></div>
+              <div>
+                <time datetime="2026-12-06">06/12/2026</time>
+                <h3><a href="#noticias" data-modal="materia-3">Edson, o “Sebo”, é o novo reforço confirmado para a 1ª Copa</a></h3>
+                <button type="button" class="leia" data-modal="materia-3" aria-haspopup="dialog">Leia mais</button>
+              </div>
+            </article>
+            <article>
+              <div class="foto" data-foto="noticia4"></div>
+              <div>
+                <time datetime="2025-06">Junho/2025</time>
+                <h3><a href="#noticias" data-modal="materia-4">Odontoclin garante o 3º lugar no 1º Campeonato Aberto de Basquete de Humaitá</a></h3>
+                <button type="button" class="leia" data-modal="materia-4" aria-haspopup="dialog">Leia mais</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MATÉRIAS COMPLETAS (janelas) ===== -->
+    <dialog class="modal" id="materia-1" aria-labelledby="materia-1-titulo">
+      <div class="modal-caixa">
+        <header class="modal-topo">
+          <time datetime="2026-12-07">07/12/2026</time>
+          <h3 id="materia-1-titulo">Odontoclin conquista o 3º lugar na 1ª Copa Odontoclin de Basquete</h3>
+        </header>
+        <div class="modal-texto">
+          <p>Em um torneio de alto nível realizado em Humaitá-AM, reunindo equipes locais e visitantes como AABB-PVH, Candiru Killers e NBH, o Odontoclin Basket mostrou força coletiva e garra em quadra, garantindo seu lugar no pódio após vencer o NBH por 81 a 74 na disputa do terceiro lugar.</p>
+          <form method="dialog"><button class="botao">Fechar</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="materia-2" aria-labelledby="materia-2-titulo">
+      <div class="modal-caixa">
+        <header class="modal-topo">
+          <time datetime="2026-12-06">06/12/2026</time>
+          <h3 id="materia-2-titulo">Odontoclin anuncia a contratação de Tony, o “Churrasco”, para a 1ª Copa Odontoclin</h3>
+        </header>
+        <div class="modal-texto">
+          <p>Reforço de peso para o perímetro! O Odontoclin Basket anuncia oficialmente a chegada de Tony, conhecido nas quadras como “Churrasco”, para a disputa da 1ª Copa Odontoclin. Jovem, muito rápido e com faro de cestinha, o ala chega credenciado por passagens pela seleção de Lábrea e pelo título de Campeão Universitário Amazonense, trazendo velocidade, explosão e poder de pontuação para somar ao elenco humaitaense.</p>
+          <form method="dialog"><button class="botao">Fechar</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="materia-3" aria-labelledby="materia-3-titulo">
+      <div class="modal-caixa">
+        <header class="modal-topo">
+          <time datetime="2026-12-06">06/12/2026</time>
+          <h3 id="materia-3-titulo">Edson, o “Sebo”, é o novo reforço confirmado para a 1ª Copa</h3>
+        </header>
+        <div class="modal-texto">
+          <p>Experiência e liderança confirmadas na equipe! O Odontoclin Basket fechou a contratação de Edson, vulgo “Sebo”, para fortalecer o grupo na 1ª Copa Odontoclin. Jogador experiente de 32 anos e veterano com passagem por diversos clubes, Sebo chega para somar dentro e fora de quadra, trazendo visão de jogo, controle de ritmo e rodagem em momentos decisivos.</p>
+          <form method="dialog"><button class="botao">Fechar</button></form>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="modal" id="materia-4" aria-labelledby="materia-4-titulo">
+      <div class="modal-caixa">
+        <header class="modal-topo">
+          <time datetime="2025-06">Junho/2025</time>
+          <h3 id="materia-4-titulo">Odontoclin garante o 3º lugar no 1º Campeonato Aberto de Basquete de Humaitá</h3>
+        </header>
+        <div class="modal-texto">
+          <p>Marcando a estreia oficial do Odontoclin Basket nas competições do município, a equipe formada 100% por atletas locais fez história logo em sua primeira participação. Valorizando a prata da casa e a união dentro de quadra, o time conquistou o 3º lugar geral e levantou o primeiro pódio da sua trajetória.</p>
+          <form method="dialog"><button class="botao">Fechar</button></form>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ===== ELENCO E COMISSÃO ===== -->
+    <section class="secao escura" id="equipe">
+      <div class="container">
+        <div class="titulo">
+          <h2>Elenco</h2>
+          <span>Deslize para ver todos →</span>
+        </div>
+        <ul class="elenco trilho" tabindex="0">
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="eduardo">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Armador</span>
+          </div>
+          <div class="atleta-info">
+            <h3>Eduardo <span>#3</span></h3>
+            <p>Eduardo da Costa Batista</p>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="sebo">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Ala-armador</span>
+          </div>
+          <div class="atleta-info">
+            <h3>Sebo <span>#10</span></h3>
+            <p>Edson</p>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="churrasco">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Ala</span>
+          </div>
+          <div class="atleta-info">
+            <h3>Churrasco <span>#1</span></h3>
+            <p>Tony</p>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="julio">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Pivô</span>
+          </div>
+          <div class="atleta-info">
+            <h3>Júlio <span>#77</span></h3>
+            <p>Júlio Ribeiro</p>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="rodrigo">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Ala-armador</span>
+          </div>
+          <div class="atleta-info">
+            <h3>Rodrigo <span>#4</span></h3>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="pedro">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Ala</span>
+          </div>
+          <div class="atleta-info">
+            <h3>Pedro</h3>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="joao">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Ala-pivô</span>
+          </div>
+          <div class="atleta-info">
+            <h3>João <span>#7</span></h3>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="ivo">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Pivô</span>
+          </div>
+          <div class="atleta-info">
+            <h3>Ivo <span>#14</span></h3>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="gustavo">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Ala-pivô</span>
+          </div>
+          <div class="atleta-info">
+            <h3>Gustavo</h3>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        <li class="atleta">
+          <div class="atleta-foto" data-foto="sergio">
+            <svg aria-hidden="true"><use href="#atleta"/></svg>
+            <span class="posicao">Pivô</span>
+          </div>
+          <div class="atleta-info">
+            <h3>Sérgio <span>#11</span></h3>
+            <!-- Idade e altura: <p><b>00 anos</b> - 1,80m</p> -->
+          </div>
+        </li>
+        </ul>
+        <div class="titulo comissao-titulo"><h2>Comissão Técnica</h2></div>
+        <ul class="comissao">
+        <li>
+          <div class="staff-foto" data-foto="julio"><svg aria-hidden="true"><use href="#atleta"/></svg></div>
+          <h3>Júlio Ribeiro</h3>
+          <p>Técnico</p>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CAMPEONATOS ===== -->
+    <section class="secao rosa" id="campeonatos">
+      <div class="container">
+        <div class="titulo"><h2>Campeonatos</h2></div>
+        <div class="torneios">
+          <article><span>Dezembro/2026 · 3º lugar</span><h3>1ª Copa Odontoclin de Basquete</h3><p>Competição de alto nível em Humaitá, com equipes locais e visitantes, como AABB-PVH, Candiru Killers e NBH. Reforçada por Tony (“Churrasco”) e Edson (“Sebo”), a equipe venceu 3 de 4 jogos e garantiu o pódio ao bater o NBH por 81 a 74.</p>
+            <ul class="participantes" aria-label="Equipes adversárias"><li><img src="img/escudo-aabb.jpeg" alt="Escudo do time AABB-PVH"><span>AABB-PVH</span></li><li><img src="img/esudo-candiru.jpeg" alt="Escudo do time Candiru Killers"><span>Candiru Killers</span></li><li><img src="img/escudo-nbh.jpeg" alt="Escudo do time NBH"><span>NBH</span></li></ul></article>
+          <article><span>Junho/2025 · 3º lugar</span><h3>1º Campeonato Aberto de Basquete de Humaitá-AM</h3><p>Estreia oficial da Odontoclin nas quadras. Formada por atletas locais, a equipe terminou em 3º na classificação geral e conquistou o primeiro pódio de sua história.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== O CLUBE ===== -->
+    <section class="secao" id="clube">
+      <div class="container clube">
+        <div class="clube-escudo"><img src="img/escudo-odontoclin.jpeg" alt="Escudo do Odontoclin Basket"></div>
+        <div>
+          <div class="titulo"><h2>O Clube</h2></div>
+          <p>O time <strong>Odontoclin</strong>, fundado em 2025 por <b>Júlio Ribeiro</b> e <b>Eduardo da Costa Batista</b>, nasceu diretamente nas quadras de Humaitá (AM), fruto da união dos próprios praticantes de basquete da cidade. Com a abertura do 1º Campeonato Aberto de Humaitá, o grupo decidiu tirar a ideia do papel e montar uma equipe própria.</p>
+          <p>O objetivo nunca foi apenas competir, mas promover a inclusão dos jogadores locais e garantir espaço real para quem já vivia o basquete no dia a dia do município. Sem depender de atletas de fora, a Odontoclin entrou em quadra para valorizar a prata da casa, fortalecer o esporte humaitaense e dar oportunidade a quem tinha vontade de jogar e representar a cidade.</p>
+          <ul class="titulos">
+            <li><b>3º lugar</b>: 1ª Copa Odontoclin de Basquete (Dezembro/2026)</li>
+            <li><b>3º lugar</b>: 1º Campeonato Aberto de Basquete de Humaitá-AM (Junho/2025)</li>
+          </ul>
+          <ul class="valores">
+            <li><strong>Prata da casa</strong>Valorizar os atletas de Humaitá</li>
+            <li><strong>Inclusão</strong>Espaço para quem quer jogar</li>
+            <li><strong>União</strong>Nossa gente, nosso time</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PARCEIROS ===== -->
+    <section class="secao parceiros" id="parceiros">
+      <div class="container">
+        <h3>Principal Parceiro · Patrocinador Master</h3>
+        <ul><li class="logo-box master"><strong>Odontoclin</strong><small>Clínica Odontoclin · Odontologia e saúde bucal</small></li></ul>
+        <p>Apoiadora principal da equipe, incentivando a prática esportiva, a inclusão de atletas locais e o desenvolvimento do basquete em Humaitá - AM.</p>
+
+        <h3>Apoio</h3>
+        <ul><li class="logo-box">Seja um apoiador</li></ul>
+
+        <h3>Parceiros</h3>
+        <ul><li class="logo-box">Seja um parceiro</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape" id="contato">
+    <div class="chamada">
+      <div class="container">
+        <p>Receba as novidades do <strong>Odontoclin Basket</strong></p>
+        <a class="botao" href="https://wa.me/5597984023294" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="container colunas">
+      <div>
+        <h2>Onde Estamos</h2>
+        <iframe title="Mapa de Humaitá - AM" loading="lazy" src="https://maps.google.com/maps?q=Quadra+do+Patronato,+Humaita,+Amazonas&amp;z=15&amp;output=embed"></iframe>
+      </div>
+      <div>
+        <h2>Contato</h2>
+        <p><a href="https://wa.me/5597984023294" target="_blank" rel="noopener">(97) 98402-3294 · WhatsApp</a></p>
+        <p><a href="mailto:eduardo.barista0998@gmail.com">eduardo.barista0998@gmail.com</a></p>
+        <h4>Onde jogamos</h4>
+        <address>Quadra do Patronato<br>Humaitá - AM</address>
+        <!-- Treinos: <h4>Treinos</h4><p>Dias e horários</p> -->
+      </div>
+      <div class="rodape-marca">
+        <img src="img/escudo-odontoclin.jpeg" alt="Odontoclin Basket">
+        <!-- Redes sociais (preencha os links e apague estas marcas de comentário):
+        <div class="redes">
+          <a href="LINK_DO_INSTAGRAM">Instagram</a>
+          <a href="LINK_DO_FACEBOOK">Facebook</a>
+          <a href="LINK_DO_YOUTUBE">YouTube</a>
+        </div>
+        -->
+      </div>
+    </div>
+    <p class="direitos">© 2026 Odontoclin Basket · Todos os direitos reservados</p>
+  </footer>
+  <script>
+    // Abre a matéria ao clicar em "Leia mais" ou no título
+    document.querySelectorAll('[data-modal]').forEach(function (gatilho) {
+      gatilho.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById(gatilho.dataset.modal).showModal();
+      });
+    });
+    // Fecha ao clicar fora da caixa (a tecla Esc já funciona sozinha)
+    document.querySelectorAll('.modal').forEach(function (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.close();
+      });
+    });
+  </script>
+  <script>
+    // Mostra automaticamente as fotos que existirem na pasta img
+    document.querySelectorAll('[data-foto]').forEach(function (quadro) {
+      var extensoes = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+      var foto = new Image();
+      var i = 0;
+      function tentar() {
+        if (i < extensoes.length) foto.src = 'img/' + quadro.dataset.foto + '.' + extensoes[i++];
+      }
+      foto.onerror = tentar;
+      foto.onload = function () {
+        if (quadro.classList.contains('escudo-ph')) {
+          foto.className = 'escudo-mini';
+          foto.alt = 'Escudo do adversário';
+          quadro.replaceWith(foto);
+          return;
+        }
+        var silhueta = quadro.querySelector('svg');
+        if (silhueta) silhueta.remove();
+        var cartao = quadro.closest('li, article');
+        var titulo = cartao && cartao.querySelector('h3');
+        foto.alt = titulo ? titulo.textContent.trim() : '';
+        quadro.prepend(foto);
+      };
+      tentar();
+    });
+  </script>
+</body>
+</html>
